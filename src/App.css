@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* =========================
+   LIGHT THEME (default)
+========================= */
+
+:root {
+  /* Backgrounds */
+  --color-bg: #F5F4F1;
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: #ECEAE6;
+
+  /* Brand */
+  --color-primary: #3F4F44;
+  --color-primary-hover: #344239;
+
+  --color-accent: #C27C4E;
+  --color-accent-hover: #A96A42;
+
+  /* Text */
+  --color-text-primary: #1F1F1F;
+  --color-text-secondary: #6E6E6E;
+  --color-text-inverse: #FFFFFF;
+
+  /* States */
+  --color-success: #4F7A5C;
+  --color-error: #B04A4A;
+  --color-warning: #C89B3C;
+
+  /* Borders */
+  --color-border: #D8D6D2;
+}
+
+
+/* =========================
+   DARK THEME
+========================= */
+
+[data-theme="dark"] {
+
+  /* Backgrounds */
+  --color-bg: #1E2421;
+  --color-surface: #2A312D;
+  --color-surface-secondary: #343C37;
+
+  /* Brand */
+  --color-primary: #8FA79A;
+  --color-primary-hover: #A3BBB0;
+
+  --color-accent: #E0A37A;
+  --color-accent-hover: #F0B993;
+
+  /* Text */
+  --color-text-primary: #EDEBE7;
+  --color-text-secondary: #A3A7A3;
+  --color-text-inverse: #1E2421;
+
+  /* States */
+  --color-success: #6C9A79;
+  --color-error: #C96A6A;
+  --color-warning: #D6B15A;
+
+  /* Borders */
+  --color-border: #3F4742;
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Raleway;
+  overflow-x: hidden;
+}
+
+.theme{
+  position: absolute;
+  margin-left: -100vh;
+}
+
+a {
+  text-decoration: none;
+  color: var(--color-text-primary);
+}
+
+h3{
+  color: var(--color-text-primary);
+}
+
+h2{
+  color: var(--color-text-secondary);
+}
+
+hr {
+  width: 80%;
+  margin: 20px auto;
+  border: none;
+  border-top: 2px solid var(--color-border);
+}
+
+.mainPage {
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg);
+  width: 100vw;
+  height: 100vh;
+
+  .textCont {
+    padding-top: 10vh;
+    background-color: var(--color-surface);
+    width: 50%;
+    margin: 0 auto;
+    border-radius: 20px;
+    border: 1px solid var(--color-border);
+    padding-bottom: 5vh;
+    margin-top: 10px;
+
+    h1 {
+      font-size: 48px;
+      color: var(--color-primary);
+    }
+  }
+}

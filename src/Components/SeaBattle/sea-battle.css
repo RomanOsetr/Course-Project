@@ -1,0 +1,302 @@
+/* Sea Battle Styles */
+.sea-battle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 20px;
+}
+
+.sea-battle h2 {
+    display: none;
+}
+
+/* ============= SETUP STATE ============= */
+.setup-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    background: var(--color-surface);
+    padding: 40px;
+    border-radius: 16px;
+    border: 2px solid var(--color-border);
+    max-width: 600px;
+}
+
+.setup-container h3 {
+    color: var(--color-primary);
+    font-size: 24px;
+    margin: 0;
+}
+
+.setup-container p {
+    color: var(--color-text-secondary);
+    font-size: 16px;
+    margin: 0;
+}
+
+.setup-container p strong {
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
+/* ============= BUTTONS ============= */
+.setup-container button,
+.reset-btn {
+    padding: 12px 28px;
+    background: var(--color-accent);
+    color: var(--color-text-inverse);
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: Raleway;
+}
+
+.setup-container button:hover,
+.reset-btn:hover {
+    background: var(--color-accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.setup-container button:active,
+.reset-btn:active {
+    transform: translateY(0);
+}
+
+/* ============= GAME STATE ============= */
+.boards-wrapper {
+    display: flex;
+    gap: 60px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+}
+
+.boards-wrapper > div {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.boards-wrapper h4 {
+    color: var(--color-primary);
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* ============= BOARD GRID ============= */
+.board {
+    display: grid;
+    grid-template-columns: repeat(10, 40px);
+    gap: 2px;
+    padding: 12px;
+    background: var(--color-surface);
+    border: 3px solid var(--color-primary);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: fit-content;
+}
+
+[data-theme="dark"] .board {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ============= CELLS ============= */
+.cell {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #e8f4f8 0%, #d0e8f0 100%);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+[data-theme="dark"] .cell {
+    background: linear-gradient(135deg, #2a4a5a 0%, #1f3a4a 100%);
+}
+
+.cell:hover {
+    transform: scale(0.9);
+    box-shadow: 0 0 8px rgba(63, 79, 68, 0.3);
+}
+
+[data-theme="dark"] .cell:hover {
+    box-shadow: 0 0 8px rgba(143, 167, 154, 0.3);
+}
+
+/* Ship placement state */
+.cell.ship {
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Hit cell */
+.cell.hit {
+    background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+    border: 1px solid #990000;
+    box-shadow: inset 0 0 8px rgba(255, 0, 0, 0.4), 
+                0 0 6px rgba(255, 0, 0, 0.6);
+    animation: hit-pulse 0.4s ease-out;
+}
+
+@keyframes hit-pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: inset 0 0 8px rgba(255, 0, 0, 0.8), 
+                    0 0 12px rgba(255, 0, 0, 0.8);
+    }
+    50% {
+        transform: scale(0.95);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: inset 0 0 8px rgba(255, 0, 0, 0.4), 
+                    0 0 6px rgba(255, 0, 0, 0.6);
+    }
+}
+
+/* Miss cell */
+.cell.miss {
+    background: linear-gradient(135deg, #f0d66d 0%, #e8c245 100%);
+    border: 1px solid #d4a833;
+    box-shadow: inset 0 0 6px rgba(200, 155, 60, 0.3);
+}
+
+/* Empty cell (visible in player board without interactions) */
+.cell.empty {
+    background: linear-gradient(135deg, #e8f4f8 0%, #d0e8f0 100%);
+}
+
+[data-theme="dark"] .cell.empty {
+    background: linear-gradient(135deg, #2a4a5a 0%, #1f3a4a 100%);
+}
+
+/* ============= GAME OVER ============= */
+.game-over-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    background: var(--color-surface);
+    padding: 60px 40px;
+    border-radius: 16px;
+    border: 2px solid var(--color-border);
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.game-over-container h3 {
+    color: var(--color-accent);
+    font-size: 36px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.game-over-container button {
+    padding: 14px 32px;
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: Raleway;
+}
+
+.game-over-container button:hover {
+    background: var(--color-primary-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ============= RESET BUTTON ============= */
+.reset-btn {
+    margin-top: 20px;
+    background: var(--color-primary);
+}
+
+.reset-btn:hover {
+    background: var(--color-primary-hover);
+}
+
+/* ============= RESPONSIVE ============= */
+@media (max-width: 1024px) {
+    .boards-wrapper {
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .board {
+        grid-template-columns: repeat(10, 35px);
+    }
+
+    .cell {
+        width: 35px;
+        height: 35px;
+    }
+
+    .boards-wrapper {
+        gap: 30px;
+    }
+
+    .setup-container {
+        padding: 30px 20px;
+        max-width: 90%;
+    }
+
+    .sea-battle h2 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    .board {
+        grid-template-columns: repeat(10, 28px);
+        gap: 1px;
+        padding: 8px;
+    }
+
+    .cell {
+        width: 28px;
+        height: 28px;
+    }
+
+    .boards-wrapper {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .setup-container {
+        padding: 20px;
+    }
+
+    .sea-battle h2 {
+        font-size: 24px;
+    }
+
+    .setup-container h3 {
+        font-size: 20px;
+    }
+
+    .boards-wrapper h4 {
+        font-size: 16px;
+    }
+}
